@@ -28,7 +28,6 @@ jobs:
   publish-flaresolverr:
     uses: JorisJonkers-dev/github-workflows/.github/workflows/container-publish.yml@v1
     with:
-      require-package-proxy: true
       image-name: flaresolverr
       version: ${{ inputs.tag || github.ref_name }}
       context: flaresolverr
@@ -37,5 +36,3 @@ jobs:
     permissions:
       contents: read
       packages: write
-    secrets:
-      PACKAGES_PROXY_TOKEN: ${{ secrets.PACKAGES_PROXY_TOKEN }}
